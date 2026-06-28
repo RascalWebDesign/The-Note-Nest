@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f6f5f0" />
+    <title>The Note Nest — Calendar Notes</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <section class="auth-screen" id="authScreen">
+      <div class="auth-card">
+        <p class="auth-kicker">Welcome to</p>
+        <h1>The Note Nest</h1>
+        <p class="auth-copy">Sign in or sign up with your email so your calendar notes stay saved under your own account.</p>
+
+        <div class="auth-tabs" aria-label="Choose sign in or sign up">
+          <button type="button" class="auth-tab active" id="showSignIn">Sign in</button>
+          <button type="button" class="auth-tab" id="showSignUp">Sign up</button>
+        </div>
+
+        <form class="auth-form" id="authForm">
+          <label for="authName" id="authNameLabel">Name</label>
+          <input id="authName" type="text" autocomplete="name" placeholder="Your name" />
+
+          <label for="authEmail">Email</label>
+          <input id="authEmail" type="email" autocomplete="email" placeholder="you@example.com" required />
+
+          <label for="authPassword">Password</label>
+          <input id="authPassword" type="password" autocomplete="current-password" placeholder="Make a password" required minlength="4" />
+
+          <button class="auth-submit" id="authSubmit" type="submit">Sign in</button>
+          <p class="auth-message" id="authMessage" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+
+    <div class="app-shell locked">
+      <header class="topbar">
+        <button class="brand" id="brandButton" aria-label="Go to today">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M7 3v3m10-3v3M4.5 9.5h15M6 5h12a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z"/></svg>
+          </span>
+          <span class="brand-name">The Note Nest</span>
+        </button>
+        <div class="top-actions">
+          <span class="account-email" id="accountEmail"></span>
+          <button class="sign-out-button" id="signOutButton" type="button">Sign out</button>
+          <button class="today-button" id="todayButton">Today</button>
+          <button class="icon-button mobile-add" id="mobileAddButton" aria-label="Add a note">
+            <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" /></svg>
+          </button>
+        </div>
+      </header>
+
+      <main class="workspace">
+        <section class="calendar-panel" aria-label="Calendar">
+          <div class="calendar-header">
+            <div>
+              <p class="eyebrow">Calendar</p>
+              <h1 id="monthTitle">June 2026</h1>
+            </div>
+            <div class="month-nav" aria-label="Change month">
+              <button class="icon-button" id="prevMonth" aria-label="Previous month">
+                <svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6" /></svg>
+              </button>
+              <button class="icon-button" id="nextMonth" aria-label="Next month">
+                <svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6" /></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="weekdays" aria-hidden="true">
+            <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+          </div>
+          <div class="calendar-grid" id="calendarGrid" role="grid" aria-label="Month calendar"></div>
+        </section>
+
+        <aside class="notes-panel" aria-label="Notes for selected day">
+          <div class="selected-date-block">
+            <div class="selected-day-number" id="selectedDayNumber">23</div>
+            <div>
+              <p class="selected-weekday" id="selectedWeekday">Tuesday</p>
+              <p class="selected-month-year" id="selectedMonthYear">June 2026</p>
+            </div>
+          </div>
+
+          <div class="notes-heading">
+            <h2>Notes</h2>
+            <span class="note-count" id="noteCount">0</span>
+          </div>
+
+          <div class="notes-list" id="notesList"></div>
+
+        </aside>
+      </main>
+    </div>
+
+    <button class="fab locked" id="fab" aria-label="Add a note to selected day">
+      <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" /></svg>
+    </button>
+
+    <dialog class="note-dialog" id="noteDialog">
+      <form method="dialog" id="noteForm">
+        <div class="dialog-header">
+          <div>
+            <p class="dialog-kicker" id="dialogKicker">New note</p>
+            <h2 id="dialogDate">Tuesday, June 23</h2>
+          </div>
+          <button type="button" class="icon-button close-button" id="closeDialog" aria-label="Close editor">
+            <svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18" /></svg>
+          </button>
+        </div>
+
+        <input type="hidden" id="noteId" />
+        <label class="field-label" for="noteTitle">Title</label>
+        <input class="title-input" id="noteTitle" name="title" maxlength="80" placeholder="What’s this note about?" required autocomplete="off" />
+
+        <label class="field-label" for="noteBody">Note</label>
+        <div class="format-toolbar" role="toolbar" aria-label="Text formatting">
+          <button type="button" class="format-button" data-command="bold" aria-label="Bold" title="Bold"><strong>B</strong></button>
+          <button type="button" class="format-button" data-command="italic" aria-label="Italic" title="Italic"><em>I</em></button>
+          <button type="button" class="format-button" data-command="underline" aria-label="Underline" title="Underline"><u>U</u></button>
+          <span class="toolbar-divider" aria-hidden="true"></span>
+          <fieldset class="color-picker">
+            <legend>Note color</legend>
+            <label><input type="radio" name="color" value="white" checked /><span class="swatch white" title="White"></span></label>
+            <label><input type="radio" name="color" value="sage" /><span class="swatch sage" title="Blue"></span></label>
+            <label><input type="radio" name="color" value="apricot" /><span class="swatch apricot" title="Orange"></span></label>
+            <label><input type="radio" name="color" value="lavender" /><span class="swatch lavender" title="Purple"></span></label>
+            <label><input type="radio" name="color" value="sky" /><span class="swatch sky" title="Cyan"></span></label>
+          </fieldset>
+        </div>
+        <div class="note-body-editor" id="noteBody" role="textbox" aria-multiline="true" contenteditable="true" data-placeholder="Write down the details…"></div>
+
+        <div class="dialog-actions">
+          <button class="delete-button" type="button" id="deleteNote">Delete</button>
+          <div class="action-group">
+            <button class="cancel-button" type="button" id="cancelNote">Cancel</button>
+            <button class="save-button" type="submit">Save note</button>
+          </div>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog class="day-view-dialog" id="dayViewDialog">
+      <div class="day-view-shell">
+        <header class="day-view-header">
+          <div>
+            <p class="dialog-kicker">Notes for</p>
+            <h2 id="dayViewDate">Tuesday, June 23</h2>
+          </div>
+          <button type="button" class="day-view-close" id="closeDayView" aria-label="Close day view">
+            <svg viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19" /></svg>
+          </button>
+        </header>
+        <main class="day-view-notes" id="dayViewNotes"></main>
+        <button type="button" class="day-view-add" id="dayViewAddNote">
+          <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" /></svg>
+          Add a note
+        </button>
+      </div>
+    </dialog>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="app.js"></script>
+  </body>
+</html>
